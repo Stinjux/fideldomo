@@ -18,21 +18,21 @@ const items = [
 
 const rows = [
   {
-    img: "domotique-gestion-alarme-cellulaire",
+    icon: "shield",
     alt: "Alarme domotique reçue sur un téléphone cellulaire",
     eyebrow: "Sécurité",
     title: "Rendez votre maison plus sécuritaire",
     text: "Nos systèmes domotiques offrent un volet sécurité qui agit à titre de système d’alarme. Des caméras de surveillance, des détecteurs de mouvement et des capteurs de portes et fenêtres gardent l’œil sur votre maison sans relâche. Recevez des notifications personnalisées vous avertissant en temps réel lorsqu’un événement anormal survient.",
   },
   {
-    img: "controle-parental-appareils-intelligents",
+    icon: "lock",
     alt: "Contrôle parental sur les appareils intelligents de la maison",
     eyebrow: "Famille",
     title: "Programmez du contrôle parental sur tous vos appareils intelligents",
     text: "Vous avez des enfants et vous ne voulez pas qu’ils naviguent sur n’importe quel site Web ou qu’ils aient accès à du contenu indésirable ? Le contrôle parental aide à éviter ce genre de situation. Il peut s’appliquer sur les téléphones cellulaires, les tablettes, les montres intelligentes, etc.",
   },
   {
-    img: "tablette-controle-domotique-maison",
+    icon: "mobile",
     alt: "Tablette de contrôle domotique dans une maison intelligente",
     eyebrow: "Contrôle à distance",
     title: "Contrôlez votre maison à distance via votre appareil mobile",
@@ -55,12 +55,11 @@ ${pageHero({
   <div class="container">
     <div class="split" style="margin-bottom:56px">
       <div>
-        <p class="eyebrow" data-reveal="up">Matériel domotique</p>
-        <h2 id="materiel-title" class="split-words">Tout se contrôle à distance</h2>
+        <h2 id="materiel-title" class="split-words">Matériel domotique</h2>
         <p class="lead" data-reveal="up">Voici quelques exemples de matériel domotique qui peut s’installer dans votre maison et être contrôlé à distance.</p>
       </div>
       <figure class="media-frame media-frame--wide" data-reveal="zoom" style="margin:0">
-        ${img("configuration-domotique-telephone-cellulaire", "Exemple de configuration domotique contrôlée par téléphone cellulaire", { sizes: "(max-width: 900px) 100vw, 50vw" })}
+        ${img("tablette-controle-domotique-maison", "Tablette de contrôle domotique dans une maison intelligente", { sizes: "(max-width: 900px) 100vw, 50vw" })}
       </figure>
     </div>
     ${featureList(items)}
@@ -68,27 +67,9 @@ ${pageHero({
 </section>
 
 <section class="section section--soft" aria-label="Avantages de la domotique">
-  <div class="container rows">
-    ${rows
-      .map(
-        (r, i) => `<div class="split${i % 2 ? " split--reverse" : ""}">
-      <div class="media-frame media-frame--wide" data-reveal="${i % 2 ? "wipe" : "wipe"}">${img(r.img, r.alt, { sizes: "(max-width: 900px) 100vw, 50vw" })}</div>
-      <div class="row-text" data-reveal="up">
-        <p class="eyebrow">${r.eyebrow}</p>
-        <h2>${r.title}</h2>
-        <p>${r.text}</p>
-      </div>
-    </div>`
-      )
-      .join("\n    ")}
-    <div class="split">
-      <div class="media-frame media-frame--wide" data-reveal="wipe">${img("controle-maison-intelligente-a-distance", "Contrôle d’une maison intelligente avec un téléphone", { sizes: "(max-width: 900px) 100vw, 50vw" })}</div>
-      <div class="row-text" data-reveal="up">
-        <p class="eyebrow">Fiabilité</p>
-        <h2>Des composantes de calibre industriel</h2>
-        <p>Notre expérience en automatisation industrielle profite directement à votre maison : des équipements robustes, une programmation soignée et un système conçu pour durer.</p>
-        <a class="btn btn--blue" href="/soumission/?secteur=residentiel">Planifier mon projet ${icon("arrow")}</a>
-      </div>
+  <div class="container">
+    <div class="cols3" data-stagger="0.12">
+      ${rows.map((r) => `<div class="col-item" data-reveal="up"><span class="feature-icon">${icon(r.icon)}</span><h3>${r.title}</h3><p>${r.text}</p></div>`).join("\n      ")}
     </div>
   </div>
 </section>

@@ -57,7 +57,6 @@ ${pageHero({
   <div class="container">
     <div class="split" style="margin-bottom:56px">
       <div>
-        <p class="eyebrow" data-reveal="up">Services industriels</p>
         <h2 id="ind-services" class="split-words">Une multitude de services pour le domaine industriel</h2>
         <p class="lead" data-reveal="up">Nous offrons une multitude de services à nos clients du domaine industriel, de la conception d’un panneau de contrôle jusqu’à la maintenance de vos équipements.</p>
       </div>

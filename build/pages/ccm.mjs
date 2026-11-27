@@ -5,22 +5,16 @@ const crumbs = [{ name: "Accueil", href: "/" }, { name: "Services C.C.M.", href:
 
 const services = [
   {
-    img: "service-sms-urgence-schneider-electric",
-    alt: "Service SMS d’urgence avec Schneider Electric : une alerte SMS est transmise aux services de police ou d’urgence",
     icon: "alert",
     title: "Service SMS d’urgence",
     text: "En cas d’anomalie détectée sur une installation industrielle, une alerte SMS est automatiquement envoyée aux services de police, de sécurité ou d’urgence. Ce système permet une intervention rapide, limitant les risques pour les personnes et les équipements à haut risque.",
   },
   {
-    img: "rapports-automatises-production",
-    alt: "Rapports automatisés avec Schneider Electric : exemple de rapport de production",
     icon: "report",
     title: "Rapports automatisés",
     text: "Les données collectées en temps réel sur la production sont automatiquement transformées en rapports clairs et détaillés. Ces rapports permettent aux équipes de suivre la performance, de détecter les écarts et de prendre des décisions plus efficaces, sans intervention manuelle.",
   },
   {
-    img: "controle-a-distance-par-sms",
-    alt: "Contrôle à distance avec Schneider Electric : surveillance et pilotage d’équipements",
     icon: "mobile",
     title: "Contrôle à distance par SMS",
     text: "Avec les solutions Schneider Electric, surveillez et pilotez vos équipements industriels directement par SMS. En cas de besoin, vous pouvez envoyer des commandes à distance, recevoir l’état des machines et intervenir rapidement, sans connexion Internet, simplement avec un téléphone mobile.",
@@ -52,7 +46,7 @@ ${pageHero({
       <div class="callout" data-reveal="up">${icon("bell")}<p>Notre solution permet aux automates de communiquer par SMS avec les opérateurs, les équipes techniques et même les <strong>services 911 si nécessaire</strong>, garantissant une réactivité maximale.</p></div>
       <p style="margin-top:22px" data-reveal="up">Les possibilités sont infinies. Chaque automatisme peut devenir une source d’information en temps réel par simple message texte.</p>
     </div>
-    <div class="media-frame media-frame--tall" data-reveal="zoom">${img("ccm-chaque-systeme-une-histoire", "Chaque système a une histoire à raconter : nous donnons une voix à vos installations grâce à l’automatisation, la domotique et les SMS intelligents", { sizes: "(max-width: 900px) 100vw, 45vw" })}</div>
+    <div class="media-frame media-frame--tall" data-reveal="zoom">${img("ecran-operateur-schneider-pompage-huile", "Interface opérateur Schneider Electric d’un système de pompage d’huile de canola", { sizes: "(max-width: 900px) 100vw, 45vw" })}</div>
   </div>
 </section>
 
@@ -63,9 +57,9 @@ ${pageHero({
       <h2 id="ccm-pillars" class="split-words">C.C.M., c’est notre manière de penser l’automatisation intelligente</h2>
     </div>
     <div class="pillars" data-stagger="0.12">
-      <article class="pillar" data-reveal="up"><span class="pillar-letter" aria-hidden="true">C</span><h3>Communication</h3><p>Chaque automate, chaque capteur, chaque action est capable de transmettre une information claire, en temps réel — que ce soit par SMS, réseau local ou système infonuagique.</p></article>
-      <article class="pillar" data-reveal="up"><span class="pillar-letter" aria-hidden="true">C</span><h3>Contrôle</h3><p>Grâce à l’intégration Schneider Electric, vous pilotez vos systèmes à distance, ajustez les paramètres et recevez des alertes sans être sur site.</p></article>
-      <article class="pillar" data-reveal="up"><span class="pillar-letter" aria-hidden="true">M</span><h3>Machine</h3><p>Le cœur du système : des machines connectées, programmées et autonomes, qui exécutent, réagissent et s’adaptent à votre environnement.</p></article>
+      <article class="pillar" data-reveal="up"><span class="feature-icon" style="margin-bottom:18px">${icon("sms")}</span><h3>Communication</h3><p>Chaque automate, chaque capteur, chaque action est capable de transmettre une information claire, en temps réel — que ce soit par SMS, réseau local ou système infonuagique.</p></article>
+      <article class="pillar" data-reveal="up"><span class="feature-icon" style="margin-bottom:18px">${icon("mobile")}</span><h3>Contrôle</h3><p>Grâce à l’intégration Schneider Electric, vous pilotez vos systèmes à distance, ajustez les paramètres et recevez des alertes sans être sur site.</p></article>
+      <article class="pillar" data-reveal="up"><span class="feature-icon" style="margin-bottom:18px">${icon("panel")}</span><h3>Machine</h3><p>Le cœur du système : des machines connectées, programmées et autonomes, qui exécutent, réagissent et s’adaptent à votre environnement.</p></article>
     </div>
     <p class="lead" style="margin-top:44px;max-width:60ch" data-reveal="up">C.C.M., c’est transformer une simple installation en un <strong>réseau intelligent et réactif</strong>, pour plus de sécurité, de performance et de liberté.</p>
   </div>
@@ -73,23 +67,12 @@ ${pageHero({
 
 <section class="section" aria-labelledby="types-title">
   <div class="container">
-    <div class="section-head section-head--center">
+    <div class="section-head">
       <p class="eyebrow" data-reveal="up">Avec Schneider Electric</p>
       <h2 id="types-title" class="split-words">Nos différents types de services</h2>
     </div>
-    <div class="rows">
-      ${services
-        .map(
-          (s, i) => `<div class="split${i % 2 ? " split--reverse" : ""}">
-        <div class="media-frame media-frame--wide" data-reveal="${i % 2 ? "right" : "left"}">${zoom(s.img, s.alt, { inner: img(s.img, s.alt, { sizes: "(max-width: 900px) 100vw, 50vw" }), attrs: ' style="border:0;padding:0;width:100%;height:100%;cursor:zoom-in;display:block"' })}</div>
-        <div class="row-text" data-reveal="up">
-          <span class="feature-icon" style="margin-bottom:18px">${icon(s.icon)}</span>
-          <h3>${s.title}</h3>
-          <p>${s.text}</p>
-        </div>
-      </div>`
-        )
-        .join("\n      ")}
+    <div class="cols3" data-stagger="0.12">
+      ${services.map((s) => `<div class="col-item" data-reveal="up"><span class="feature-icon">${icon(s.icon)}</span><h3>${s.title}</h3><p>${s.text}</p></div>`).join("\n      ")}
     </div>
   </div>
 </section>

@@ -385,7 +385,6 @@ export function ctaBand({ title, lead, image = "ligne-production-industrielle-co
   <div class="hero-media" data-parallax="0.12">${img(image, "", { sizes: "100vw" })}</div>
   <div class="container cta-inner">
     <div data-reveal="up">
-      <p class="eyebrow">Parlons de votre projet</p>
       <h2 class="split-words">${title}</h2>
       ${lead ? `<p class="lead">${lead}</p>` : ""}
     </div>
@@ -397,28 +396,30 @@ export function ctaBand({ title, lead, image = "ligne-production-industrielle-co
 </section>`;
 }
 
-export function trustSection() {
-  return `<section class="section section--soft" aria-labelledby="partenaires-titre">
-  <div class="container">
-    <div class="section-head section-head--center" data-reveal="up">
-      <p class="eyebrow">Ils nous font confiance</p>
-      <h2 id="partenaires-titre">Clients et partenaires</h2>
-      <p class="lead">Nous pouvons vous offrir les meilleurs équipements sur le marché grâce à nos partenaires.</p>
-    </div>
-    <div class="trust">
-      <div class="trust-box" data-reveal="left">
-        <h3>Nos principaux clients dans le secteur industriel</h3>
-        ${img("clients-katrina-gfl-environmental", "Logos de Katrina et de GFL Environmental, clients de Fidel Domotique", { style: "max-height:150px" })}
-        <p>Des entreprises de production alimentaire et environnementale qui comptent sur nos systèmes au quotidien.</p>
-      </div>
-      <div class="trust-box" data-reveal="right">
-        <h3>Équipements de marques reconnues</h3>
-        ${img("partenaires-equipements-fidel-domotique", "Logos des partenaires : SMC, Deschênes, Schneider Electric, Tradelco, Wilden, John Brooks Company et FM Lapointe", { style: "max-height:240px" })}
-        <ul class="brand-chips">
-          <li>Schneider Electric</li><li>SMC</li><li>Deschênes</li><li>Tradelco</li><li>Wilden</li><li>John Brooks Company</li><li>FM Lapointe</li>
-        </ul>
-      </div>
-    </div>
+export const LOGOS = [
+  ["katrina", "Katrina", 139],
+  ["schneider-electric", "Schneider Electric", 362],
+  ["gfl-environmental", "GFL Environmental", 181],
+  ["smc", "SMC", 227],
+  ["fm-lapointe", "FM Lapointe", 185],
+  ["wilden", "Wilden", 387],
+  ["deschenes", "Deschênes", 206],
+  ["john-brooks", "John Brooks Company", 111],
+  ["tradelco", "Tradelco", 420],
+];
+
+/* Bande défilante des logos clients et partenaires */
+export function logoBand({ title = "Clients et partenaires", soft = false } = {}) {
+  const item = ([f, name, w], hidden) =>
+    `<li${hidden ? ' aria-hidden="true"' : ""}><img src="/assets/img/logos/${f}.png" width="${w}" height="96" alt="${hidden ? "" : esc(name)}" loading="lazy" decoding="async"></li>`;
+  return `<section class="logo-band${soft ? " logo-band--soft" : ""}" aria-label="${esc(title)}">
+  <p class="logo-band-title">${title}</p>
+  <div class="logo-band-viewport">
+    <ul class="logo-track">${LOGOS.map((l) => item(l, false)).join("")}${LOGOS.map((l) => item(l, true)).join("")}</ul>
   </div>
 </section>`;
+}
+
+export function trustSection() {
+  return logoBand({ title: "Nos clients et partenaires" });
 }

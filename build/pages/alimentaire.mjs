@@ -44,8 +44,7 @@ ${pageHero({
 <section class="section" aria-labelledby="ali-services">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow" data-reveal="up">Nos services en production alimentaire</p>
-      <h2 id="ali-services" class="split-words">Des silos jusqu’à l’emballage</h2>
+      <h2 id="ali-services" class="split-words">Nos services en production alimentaire</h2>
     </div>
     ${featureList(items)}
   </div>

@@ -136,7 +136,6 @@ ${pageHero({
 <section class="section" aria-labelledby="proj-title">
   <div class="container">
     <h2 id="proj-title" class="sr-only">Liste des projets</h2>
-    <div class="banner" data-reveal="wipe">${img("projets-industrie-4-0", "Nos projets rejoignent l’industrie 4.0", { sizes: "(max-width: 1200px) 100vw, 1200px" })}</div>
     <div class="filters" role="group" aria-label="Filtrer les projets par secteur" data-reveal="up">
       <button class="filter-btn" type="button" data-filter="tous" aria-pressed="true">Tous les projets (${projects.length})</button>
       <button class="filter-btn" type="button" data-filter="alimentaire" aria-pressed="false">Secteur alimentaire</button>
@@ -152,8 +151,8 @@ ${pageHero({
 ${trustSection()}
 
 ${ctaBand({
-  title: "Votre projet pourrait être le prochain.",
-  lead: "Décrivez-nous votre besoin : nous vous reviendrons avec une solution sur mesure et une soumission détaillée.",
+  title: "Vous avez un projet en tête ?",
+  lead: "Contactez-nous et on s’occupe de tout !",
   image: "pompes-diaphragme-huiles-vegetales-automatisees",
 })}
 `;

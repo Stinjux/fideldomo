@@ -42,7 +42,7 @@ ${pageHero({
   <div class="container split">
     <div>
       <p class="eyebrow" data-reveal="up">Santé et sécurité des animaux</p>
-      <h2 id="agri-why" class="split-words">Des systèmes clé en main pensés pour votre ferme</h2>
+      <h2 id="agri-why" class="split-words">Nos systèmes agricoles</h2>
       <p data-reveal="up">Nos systèmes destinés au secteur agricole mettent en priorité la santé et la sécurité des animaux. Ils vous aident aussi à comptabiliser les données dont vous avez besoin, et le système vous avertit sur votre téléphone cellulaire dès qu’une alarme est déclenchée. Voici ce que nos systèmes clé en main peuvent vous apporter de plus :</p>
       <ul class="checklist" data-stagger="0.08">
         ${benefits.map((b) => `<li data-reveal="up">${b}</li>`).join("\n        ")}
@@ -51,16 +51,14 @@ ${pageHero({
     <div class="media-stack" data-reveal="zoom">
       <div class="media-frame media-frame--tall">${img("vaches-ferme-laitiere-quebec", "Vaches dans un pâturage d’une ferme laitière", { sizes: "(max-width: 900px) 100vw, 45vw" })}</div>
       <div class="media-frame" data-parallax="0.08">${img("ventilateurs-extraction-batiment-agricole", "Ventilateurs d’extraction dans un bâtiment agricole", { sizes: "(max-width: 900px) 50vw, 20vw" })}</div>
-      <div class="media-badge">${icon("sms", "")}<span><strong style="display:block;color:var(--ink)">Alerte SMS</strong>où que vous soyez</span></div>
-    </div>
+          </div>
   </div>
 </section>
 
 <section class="section section--soft" aria-labelledby="agri-services">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow" data-reveal="up">Nos services agricoles</p>
-      <h2 id="agri-services" class="split-words">De la ventilation à la maintenance de silos</h2>
+      <h2 id="agri-services" class="split-words">Nos services agricoles</h2>
     </div>
     ${featureList(items)}
   </div>
