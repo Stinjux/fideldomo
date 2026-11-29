@@ -153,6 +153,14 @@ function header(path) {
   const cur = (h) => (h === path ? ' aria-current="page"' : "");
   const inServices = SERVICES.some((s) => s.href === path);
   return `<header class="site-header" id="haut">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>${icon("pin")}${SITE.address.street}, ${SITE.address.city} (${SITE.address.regionLong})</span>
+      <span>${icon("clock")}${SITE.hours.days}, ${SITE.hours.label}</span>
+      <a class="topbar-end" href="mailto:${SITE.email}">${icon("mail")}${SITE.email}</a>
+      ${SITE.phone ? `<a href="${telHref()}">${icon("phone")}${SITE.phone}</a>` : ""}
+    </div>
+  </div>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="${SITE.name} — accueil">
       <img src="/assets/img/fidel-mark.png" width="44" height="46" alt="">
@@ -349,8 +357,8 @@ ${lcpPreload(body)}
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 ${lds}
@@ -420,12 +428,14 @@ export const LOGOS = [
 
 /* Bande défilante des logos clients et partenaires */
 export function logoBand({ title = "Clients et partenaires", soft = false } = {}) {
+  // 4 copies identiques : l'animation recule d'exactement une copie (-25 %), sans saut ni trou,
+  // même sur les écrans très larges. Images chargées tout de suite (petites) pour éviter les vides.
   const item = ([f, name, w], hidden) =>
-    `<li${hidden ? ' aria-hidden="true"' : ""}><img src="/assets/img/logos/${f}.png" width="${w}" height="96" alt="${hidden ? "" : esc(name)}" loading="lazy" decoding="async"></li>`;
+    `<li${hidden ? ' aria-hidden="true"' : ""}><img src="/assets/img/logos/${f}.png" width="${w}" height="96" alt="${hidden ? "" : esc(name)}"${w / 96 < 1.6 ? ' class="is-square"' : ""} decoding="async"></li>`;
   return `<section class="logo-band${soft ? " logo-band--soft" : ""}" aria-label="${esc(title)}">
   <p class="logo-band-title">${title}</p>
   <div class="logo-band-viewport">
-    <ul class="logo-track">${LOGOS.map((l) => item(l, false)).join("")}${LOGOS.map((l) => item(l, true)).join("")}</ul>
+    <ul class="logo-track">${LOGOS.map((l) => item(l, false)).join("")}${[1, 2, 3].map(() => LOGOS.map((l) => item(l, true)).join("")).join("")}</ul>
   </div>
 </section>`;
 }

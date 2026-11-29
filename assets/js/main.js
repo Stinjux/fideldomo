@@ -6,27 +6,6 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Titres révélés mot par mot ---------- */
-  $$(".split-words").forEach(function (el) {
-    var i = 0;
-    var walk = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-            var w = document.createElement("span"); w.className = "w";
-            var inner = document.createElement("span"); inner.textContent = part; inner.style.setProperty("--i", i++);
-            w.appendChild(inner); frag.appendChild(w);
-          });
-          child.parentNode.replaceChild(frag, child);
-        } else if (child.nodeType === 1) { walk(child); }
-      });
-    };
-    walk(el);
-  });
-
   /* ---------- Révélation au défilement ---------- */
   var revealEls = $$("[data-reveal], .split-words, .pillar");
   if ("IntersectionObserver" in window && !reduceMotion) {
@@ -34,7 +13,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
@@ -42,8 +21,8 @@
 
   /* Délais en cascade pour les grilles */
   $$("[data-stagger]").forEach(function (group) {
-    var step = parseFloat(group.getAttribute("data-stagger")) || 0.08;
-    $$("[data-reveal]", group).forEach(function (el, idx) { el.style.setProperty("--d", (idx % 8) * step + "s"); });
+    var step = Math.min(parseFloat(group.getAttribute("data-stagger")) || 0.06, 0.07);
+    $$("[data-reveal]", group).forEach(function (el, idx) { el.style.setProperty("--d", (idx % 6) * step + "s"); });
   });
 
   /* ---------- Compteurs ---------- */
@@ -73,7 +52,8 @@
   var header = $(".site-header");
   var progress = $(".scroll-progress");
   var mobileCta = $(".mobile-cta");
-  var parallaxEls = $$("[data-parallax]");
+  var canParallax = window.matchMedia("(min-width: 901px) and (hover: hover)").matches;
+  var parallaxEls = canParallax ? $$("[data-parallax]") : [];
   var processList = $(".process");
   var processItems = processList ? $$("li", processList) : [];
   var ticking = false;
