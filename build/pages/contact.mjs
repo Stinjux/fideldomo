@@ -9,8 +9,8 @@ ${pageHero({
   eyebrow: "Contactez-nous",
   title: "Parlons de votre projet",
   lead: "N’hésitez pas à communiquer avec nous en utilisant le formulaire ci-dessous. Pour une estimation détaillée, utilisez plutôt notre formulaire de soumission en ligne.",
-  image: "vehicule-service-fidel-domotique",
-  imageAlt: "Véhicule de service de Fidel Domotique",
+  image: "moteurs-vrilles-acheminement-melangeur",
+  imageAlt: "Installation de deux vrilles automatisées au-dessus d’un mélangeur en salle de production",
   crumbs,
   ctas: false,
 })}
