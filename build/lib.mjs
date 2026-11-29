@@ -26,15 +26,17 @@ export const SITE = {
     postal: "J0E 2M0",
     country: "CA",
   },
-  hours: { days: "Lundi au vendredi", open: "08:00", close: "17:00", label: "8 h à 17 h" },
+  hours: { days: "Lundi au vendredi", open: "08:00", close: "17:00", label: "8 h à 17 h", daysEn: "Monday to Friday", labelEn: "8 a.m. to 5 p.m." },
   founded: "2014",
   // Service d'envoi des formulaires (FormSubmit : aucun serveur requis)
   formEndpoint: "https://formsubmit.co/ajax/info@fideldomotique.com",
   lang: "fr-CA",
 };
 
-export const fullAddress = () =>
-  `${SITE.address.street}, ${SITE.address.city} (${SITE.address.regionLong}) ${SITE.address.postal}`;
+export const fullAddress = (lang = "fr") =>
+  lang === "en"
+    ? `${SITE.address.street}, ${SITE.address.city}, Quebec ${SITE.address.postal}`
+    : `${SITE.address.street}, ${SITE.address.city} (${SITE.address.regionLong}) ${SITE.address.postal}`;
 export const mapsUrl = () =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.address.street} ${SITE.address.city} QC ${SITE.address.postal}`)}`;
 export const telHref = () => "tel:+1" + SITE.phone.replace(/\D/g, "");
@@ -134,51 +136,133 @@ export function img(slug, alt, o = {}) {
 }
 
 /* Bouton qui ouvre l'image dans la visionneuse */
-export function zoom(slug, alt, { caption = "", group = "", cls = "", inner = "", attrs = "" } = {}) {
-  return `<button type="button" class="${cls}" data-full="${src(slug)}" data-alt="${esc(alt)}" data-caption="${esc(caption)}"${group ? ` data-group="${group}"` : ""} aria-label="Agrandir l’image : ${esc(alt)}"${attrs}>${inner || img(slug, alt, { sizes: "(max-width: 760px) 50vw, 25vw" })}</button>`;
+export function zoom(slug, alt, { caption = "", group = "", cls = "", inner = "", attrs = "", lang = "fr" } = {}) {
+  return `<button type="button" class="${cls}" data-full="${src(slug)}" data-alt="${esc(alt)}" data-caption="${esc(caption)}"${group ? ` data-group="${group}"` : ""} aria-label="${lang === "en" ? "Enlarge image" : "Agrandir l’image"} : ${esc(alt)}"${attrs}>${inner || img(slug, alt, { sizes: "(max-width: 760px) 50vw, 25vw" })}</button>`;
 }
 
 /* =========================================================
-   NAVIGATION
+   BILINGUISME (Charte de la langue française, art. 52)
+   - Le français est la version par défaut, à la racine du site.
+   - Chaque page anglaise (/en/...) a son équivalent français au contenu équivalent.
+   - Aucune redirection automatique selon la langue du navigateur.
    ========================================================= */
-export const SERVICES = [
-  { href: "/services-ccm/", label: "Services C.C.M.", sub: "Alertes SMS, rapports et contrôle à distance" },
-  { href: "/industriel/", label: "Industriel", sub: "Automatisation, panneaux et maintenance" },
-  { href: "/industries-alimentaires/", label: "Industries alimentaires", sub: "Silos, vrilles, dosage et salles blanches" },
-  { href: "/agricole/", label: "Agricole", sub: "Ventilation, alarmes et suivi à distance" },
-  { href: "/residentiel/", label: "Résidentiel", sub: "Maison intelligente et sécurité" },
-];
+export const ROUTES = {
+  "/": "/en/",
+  "/services-ccm/": "/en/ccm-services/",
+  "/industriel/": "/en/industrial/",
+  "/industries-alimentaires/": "/en/food-industry/",
+  "/agricole/": "/en/agricultural/",
+  "/residentiel/": "/en/residential/",
+  "/projets-realises/": "/en/projects/",
+  "/soumission/": "/en/quote/",
+  "/contact/": "/en/contact/",
+  "/politique-de-confidentialite/": "/en/privacy-policy/",
+};
+const ROUTES_EN = Object.fromEntries(Object.entries(ROUTES).map(([fr, en]) => [en, fr]));
+export const langOf = (path) => (path.startsWith("/en/") ? "en" : "fr");
+/* Adresse de la même page dans l'autre langue */
+export const altPath = (path) => (langOf(path) === "en" ? ROUTES_EN[path] : ROUTES[path]);
+/* Adresse d'une page française dans la langue voulue */
+export const u = (frPath, lang) => (lang === "en" ? ROUTES[frPath] : frPath);
+
+const T = {
+  fr: {
+    home: "Accueil", services: "Services", projects: "Projets réalisés", contact: "Contact",
+    quote: "Demander une soumission", quoteShort: "Soumission gratuite", seeWork: "Voir nos réalisations",
+    skip: "Aller au contenu principal", menu: "Ouvrir le menu", mainNav: "Navigation principale", brandHome: "accueil",
+    company: "Entreprise", about: "Qui sommes-nous", onlineQuote: "Soumission en ligne", reachUs: "Nous joindre",
+    contactInfo: "Coordonnées", rights: "Tous droits réservés.", privacy: "Politique de confidentialité", top: "Retour en haut ↑",
+    footerText: "Systèmes automatisés sur mesure, électromécanique de bâtiment et communication avec les machines — clés en main, intelligents et connectés.",
+    call: "Appeler", writeEmail: "Écrire un courriel", writeUs: "Nous écrire",
+    viewer: "Visionneuse d’images", close: "Fermer", prev: "Image précédente", next: "Image suivante", enlarge: "Agrandir l’image",
+    breadcrumb: "Fil d’Ariane", partners: "Clients et partenaires", ourPartners: "Nos clients et partenaires",
+    langLabel: "English", langShort: "EN", langName: "Lire cette page en anglais",
+    hoursDays: SITE.hours.days, hoursLabel: SITE.hours.label,
+    address: () => `${SITE.address.street}, ${SITE.address.city} (${SITE.address.regionLong})`,
+    addressBlock: () => `${SITE.address.street}<br>${SITE.address.city} (${SITE.address.regionLong}) ${SITE.address.postal}`,
+    licence: "Licence RBQ", ogAlt: "automatisation et domotique sur mesure", locale: "fr_CA", html: "fr-CA",
+    services_list: [
+      ["/services-ccm/", "Services C.C.M.", "Alertes SMS, rapports et contrôle à distance"],
+      ["/industriel/", "Industriel", "Automatisation, panneaux et maintenance"],
+      ["/industries-alimentaires/", "Industries alimentaires", "Silos, vrilles, dosage et salles blanches"],
+      ["/agricole/", "Agricole", "Ventilation, alarmes et suivi à distance"],
+      ["/residentiel/", "Résidentiel", "Maison intelligente et sécurité"],
+    ],
+    ldDescription: "Depuis 2014, Fidel Domotique conçoit et réalise des systèmes automatisés sur mesure pour les secteurs industriel, agricole, alimentaire et résidentiel : alertes SMS, panneaux de contrôle, électromécanique de bâtiment et maintenance préventive.",
+  },
+  en: {
+    home: "Home", services: "Services", projects: "Projects", contact: "Contact",
+    quote: "Request a quote", quoteShort: "Free quote", seeWork: "See our projects",
+    skip: "Skip to main content", menu: "Open menu", mainNav: "Main navigation", brandHome: "home",
+    company: "Company", about: "About us", onlineQuote: "Online quote", reachUs: "Contact us",
+    contactInfo: "Contact information", rights: "All rights reserved.", privacy: "Privacy policy", top: "Back to top ↑",
+    footerText: "Custom automated systems, building electromechanics and machine communication — turnkey, smart and connected.",
+    call: "Call", writeEmail: "Send an email", writeUs: "Email us",
+    viewer: "Image viewer", close: "Close", prev: "Previous image", next: "Next image", enlarge: "Enlarge image",
+    breadcrumb: "Breadcrumb", partners: "Clients and partners", ourPartners: "Our clients and partners",
+    langLabel: "Français", langShort: "FR", langName: "Lire cette page en français",
+    hoursDays: SITE.hours.daysEn, hoursLabel: SITE.hours.labelEn,
+    address: () => `${SITE.address.street}, ${SITE.address.city}, Quebec`,
+    addressBlock: () => `${SITE.address.street}<br>${SITE.address.city}, Quebec ${SITE.address.postal}`,
+    licence: "RBQ licence", ogAlt: "custom automation and home automation", locale: "en_CA", html: "en-CA",
+    services_list: [
+      ["/services-ccm/", "C.C.M. Services", "SMS alerts, reports and remote control"],
+      ["/industriel/", "Industrial", "Automation, control panels and maintenance"],
+      ["/industries-alimentaires/", "Food industry", "Silos, augers, dosing and clean rooms"],
+      ["/agricole/", "Agricultural", "Ventilation, alarms and remote monitoring"],
+      ["/residentiel/", "Residential", "Smart home and security"],
+    ],
+    ldDescription: "Since 2014, Fidel Domotique has designed and built custom automated systems for the industrial, agricultural, food and residential sectors: SMS alerts, control panels, building electromechanics and preventive maintenance.",
+  },
+};
+export const t = (lang) => T[lang] || T.fr;
+
+/* Compatibilité : liste des services en français */
+export const SERVICES = T.fr.services_list.map(([href, label, sub]) => ({ href, label, sub }));
+
+/* Sélecteur de langue : lien vers la même page dans l'autre langue */
+function langSwitch(path, cls = "") {
+  const L = t(langOf(path));
+  const target = altPath(path) || (langOf(path) === "en" ? "/" : "/en/");
+  const other = langOf(path) === "en" ? "fr-CA" : "en-CA";
+  return `<a class="lang-switch${cls ? " " + cls : ""}" href="${target}" hreflang="${other}" lang="${other}" title="${L.langName}">${L.langLabel}</a>`;
+}
 
 function header(path) {
+  const lang = langOf(path);
+  const L = t(lang);
   const cur = (h) => (h === path ? ' aria-current="page"' : "");
-  const inServices = SERVICES.some((s) => s.href === path);
+  const svc = L.services_list.map(([fr, label, sub]) => [u(fr, lang), label, sub]);
+  const inServices = svc.some(([h]) => h === path);
   return `<header class="site-header" id="haut">
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>${icon("pin")}${SITE.address.street}, ${SITE.address.city} (${SITE.address.regionLong})</span>
-      <span>${icon("clock")}${SITE.hours.days}, ${SITE.hours.label}</span>
+      <span>${icon("pin")}${L.address()}</span>
+      <span>${icon("clock")}${L.hoursDays}, ${L.hoursLabel}</span>
       <a class="topbar-end" href="mailto:${SITE.email}">${icon("mail")}${SITE.email}</a>
       ${SITE.phone ? `<a href="${telHref()}">${icon("phone")}${SITE.phone}</a>` : ""}
+      ${langSwitch(path, "lang-switch--top")}
     </div>
   </div>
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="${SITE.name} — accueil">
+    <a class="brand" href="${u("/", lang)}" aria-label="${SITE.name} — ${L.brandHome}">
       <img src="/assets/img/fidel-mark.png" width="44" height="46" alt="">
       <span class="brand-text"><b>FIDEL</b><small>Domotique</small></span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><span></span></button>
-    <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="${L.menu}"><span></span></button>
+    <nav class="main-nav" id="menu-principal" aria-label="${L.mainNav}">
       <ul>
-        <li><a href="/"${cur("/")}>Accueil</a></li>
+        <li><a href="${u("/", lang)}"${cur(u("/", lang))}>${L.home}</a></li>
         <li class="has-dropdown">
-          <button class="nav-drop" type="button" aria-expanded="false" aria-haspopup="true"${inServices ? ' data-current="true"' : ""}>Services ${icon("chevron")}</button>
+          <button class="nav-drop" type="button" aria-expanded="false" aria-haspopup="true"${inServices ? ' data-current="true"' : ""}>${L.services} ${icon("chevron")}</button>
           <ul class="dropdown">
-            ${SERVICES.map((s) => `<li><a href="${s.href}"${cur(s.href)}>${s.label}<span>${s.sub}</span></a></li>`).join("\n            ")}
+            ${svc.map(([h, label, sub]) => `<li><a href="${h}"${cur(h)}>${label}<span>${sub}</span></a></li>`).join("\n            ")}
           </ul>
         </li>
-        <li><a href="/projets-realises/"${cur("/projets-realises/")}>Projets réalisés</a></li>
-        <li><a href="/contact/"${cur("/contact/")}>Contact</a></li>
-        <li><a class="btn btn--sm" href="/soumission/">Demander une soumission</a></li>
+        <li><a href="${u("/projets-realises/", lang)}"${cur(u("/projets-realises/", lang))}>${L.projects}</a></li>
+        <li><a href="${u("/contact/", lang)}"${cur(u("/contact/", lang))}>${L.contact}</a></li>
+        <li class="lang-item">${langSwitch(path, "lang-switch--nav")}</li>
+        <li><a class="btn btn--sm" href="${u("/soumission/", lang)}">${L.quote}</a></li>
       </ul>
     </nav>
   </div>
@@ -186,78 +270,84 @@ function header(path) {
 }
 
 function footer(path = "/") {
-  const legal = [SITE.rbq && `Licence RBQ : ${SITE.rbq}`, SITE.neq && `NEQ : ${SITE.neq}`].filter(Boolean).join(" · ");
+  const lang = langOf(path);
+  const L = t(lang);
+  const legal = [SITE.rbq && `${L.licence} : ${SITE.rbq}`, SITE.neq && `NEQ : ${SITE.neq}`].filter(Boolean).join(" · ");
+  const quotePage = u("/soumission/", lang);
+  const formPages = [u("/soumission/", lang), u("/contact/", lang)];
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="${SITE.name} — accueil">
+        <a class="brand" href="${u("/", lang)}" aria-label="${SITE.name} — ${L.brandHome}">
           <img src="/assets/img/fidel-mark.png" width="44" height="46" alt="" loading="lazy">
           <span class="brand-text"><b>FIDEL</b><small>Domotique</small></span>
         </a>
-        <p>Systèmes automatisés sur mesure, électromécanique de bâtiment et communication avec les machines — clés en main, intelligents et connectés.</p>
-        <a class="btn btn--sm" href="/soumission/">Demander une soumission ${icon("arrow")}</a>
+        <p>${L.footerText}</p>
+        <a class="btn btn--sm" href="${quotePage}">${L.quote} ${icon("arrow")}</a>
       </div>
       <div>
-        <h2>Services</h2>
-        <ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join("")}</ul>
+        <h2>${L.services}</h2>
+        <ul>${L.services_list.map(([fr, label]) => `<li><a href="${u(fr, lang)}">${label}</a></li>`).join("")}</ul>
       </div>
       <div>
-        <h2>Entreprise</h2>
+        <h2>${L.company}</h2>
         <ul>
-          <li><a href="/#a-propos">Qui sommes-nous</a></li>
-          <li><a href="/projets-realises/">Projets réalisés</a></li>
-          <li><a href="/soumission/">Soumission en ligne</a></li>
-          <li><a href="/contact/">Nous joindre</a></li>
+          <li><a href="${u("/", lang)}#a-propos">${L.about}</a></li>
+          <li><a href="${u("/projets-realises/", lang)}">${L.projects}</a></li>
+          <li><a href="${quotePage}">${L.onlineQuote}</a></li>
+          <li><a href="${u("/contact/", lang)}">${L.reachUs}</a></li>
         </ul>
       </div>
       <div>
-        <h2>Coordonnées</h2>
+        <h2>${L.contactInfo}</h2>
         <address>
-          <a href="${mapsUrl()}" target="_blank" rel="noopener">${SITE.address.street}<br>${SITE.address.city} (${SITE.address.regionLong}) ${SITE.address.postal}</a><br>
+          <a href="${mapsUrl()}" target="_blank" rel="noopener">${L.addressBlock()}</a><br>
           ${SITE.phone ? `<a href="${telHref()}">${SITE.phone}</a><br>` : ""}
           <a href="mailto:${SITE.email}">${SITE.email}</a><br>
-          ${SITE.hours.days}, ${SITE.hours.label}
+          ${L.hoursDays}, ${L.hoursLabel}
         </address>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. Tous droits réservés.${legal ? " " + legal : ""}</p>
+      <p>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${L.rights}${legal ? " " + legal : ""}</p>
       <ul>
-        <li><a href="/politique-de-confidentialite/">Politique de confidentialité</a></li>
-        <li><a href="#haut">Retour en haut ↑</a></li>
+        <li>${langSwitch(path)}</li>
+        <li><a href="${u("/politique-de-confidentialite/", lang)}">${L.privacy}</a></li>
+        <li><a href="#haut">${L.top}</a></li>
       </ul>
     </div>
   </div>
 </footer>
-${["/soumission/", "/contact/"].includes(path) ? "" : `<div class="mobile-cta">
-  <a class="btn" href="/soumission/">Soumission gratuite</a>
-  <a class="btn btn--blue" href="${SITE.phone ? telHref() : "mailto:" + SITE.email}" aria-label="${SITE.phone ? "Appeler" : "Écrire un courriel"}">${icon(SITE.phone ? "phone" : "mail")}</a>
+${formPages.includes(path) ? "" : `<div class="mobile-cta">
+  <a class="btn" href="${quotePage}">${L.quoteShort}</a>
+  <a class="btn btn--blue" href="${SITE.phone ? telHref() : "mailto:" + SITE.email}" aria-label="${SITE.phone ? L.call : L.writeEmail}">${icon(SITE.phone ? "phone" : "mail")}</a>
 </div>`}
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d’images">
-  <button class="lb-btn lb-close" type="button" aria-label="Fermer">${icon("close")}</button>
-  <button class="lb-btn lb-prev" type="button" aria-label="Image précédente">${icon("arrowLeft")}</button>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="${L.viewer}">
+  <button class="lb-btn lb-close" type="button" aria-label="${L.close}">${icon("close")}</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="${L.prev}">${icon("arrowLeft")}</button>
   <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><figcaption></figcaption></figure>
-  <button class="lb-btn lb-next" type="button" aria-label="Image suivante">${icon("arrow")}</button>
+  <button class="lb-btn lb-next" type="button" aria-label="${L.next}">${icon("arrow")}</button>
 </div>`;
 }
 
 /* =========================================================
    DONNÉES STRUCTURÉES
    ========================================================= */
-export function businessLd() {
+export function businessLd(lang = "fr") {
+  const L = t(lang);
   const ld = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": SITE.url + "/#entreprise",
     name: SITE.name,
-    description:
-      "Depuis 2014, Fidel Domotique conçoit et réalise des systèmes automatisés sur mesure pour les secteurs industriel, agricole, alimentaire et résidentiel : alertes SMS, panneaux de contrôle, électromécanique de bâtiment et maintenance préventive.",
-    url: SITE.url + "/",
+    description: L.ldDescription,
+    url: SITE.url + u("/", lang),
     logo: SITE.url + "/assets/img/logo-fidel-domotique.png",
     image: SITE.url + "/assets/og-image.jpg",
     email: SITE.email,
     foundingDate: SITE.founded,
+    knowsLanguage: ["fr-CA", "en-CA"],
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,
@@ -273,17 +363,12 @@ export function businessLd() {
       closes: SITE.hours.close,
     }],
     areaServed: { "@type": "AdministrativeArea", name: "Québec" },
-    knowsAbout: [
-      "Automatisation industrielle", "Domotique", "Électromécanique de bâtiment", "Alertes SMS",
-      "Panneaux de contrôle", "Automates programmables Schneider Electric", "Chambres froides",
-      "Ventilation et CVC", "Maintenance préventive", "Acquisition de données",
-    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Services de Fidel Domotique",
-      itemListElement: SERVICES.map((s) => ({
+      name: SITE.name,
+      itemListElement: L.services_list.map(([fr, label]) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.label, url: SITE.url + s.href },
+        itemOffered: { "@type": "Service", name: label, url: SITE.url + u(fr, lang) },
       })),
     },
   };
@@ -322,28 +407,35 @@ function lcpPreload(body) {
   return `<link rel="preload" as="image" href="${m[1]}"${m[2] ? ` imagesrcset="${m[2]}" imagesizes="${m[3]}"` : ""} fetchpriority="high">`;
 }
 
-export function layout({ path, title, description, body, ld = [], ogImage = "/assets/og-image.jpg", noindex = false, solidHeader = false }) {
+export function layout({ path, title, description, body, ld = [], ogImage = "/assets/og-image.jpg", noindex = false }) {
+  const lang = langOf(path);
+  const L = t(lang);
   const canonical = SITE.url + path;
-  const lds = [businessLd(), ...ld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
-  let h = header(path);
-  if (solidHeader) h = h.replace('class="site-header"', 'class="site-header site-header--solid"');
+  const fr = lang === "fr" ? path : altPath(path);
+  const en = lang === "en" ? path : altPath(path);
+  const lds = [businessLd(lang), ...ld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
+  const alternates = noindex || !fr || !en
+    ? ""
+    : `<link rel="alternate" hreflang="fr-CA" href="${SITE.url}${fr}">
+<link rel="alternate" hreflang="en-CA" href="${SITE.url}${en}">
+<link rel="alternate" hreflang="x-default" href="${SITE.url}${fr}">`;
   return `<!doctype html>
-<html lang="${SITE.lang}">
+<html lang="${L.html}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-${noindex ? "" : `<link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="fr-CA" href="${canonical}">
-<link rel="alternate" hreflang="x-default" href="${canonical}">`}
+${noindex ? "" : `<link rel="canonical" href="${canonical}">`}
+${alternates}
 ${lcpPreload(body)}
-<meta name="theme-color" content="#0a1828">
+<meta name="theme-color" content="#0e1217">
 <meta name="geo.region" content="CA-QC">
 <meta name="geo.placename" content="${SITE.address.city}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_CA">
+<meta property="og:locale" content="${L.locale}">
+<meta property="og:locale:alternate" content="${lang === "en" ? "fr_CA" : "en_CA"}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -351,7 +443,7 @@ ${lcpPreload(body)}
 <meta property="og:image" content="${SITE.url}${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(SITE.name)} — automatisation et domotique sur mesure">
+<meta property="og:image:alt" content="${esc(SITE.name)} — ${L.ogAlt}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
@@ -364,9 +456,9 @@ ${lcpPreload(body)}
 ${lds}
 </head>
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<a class="skip-link" href="#contenu">${L.skip}</a>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
-${h}
+${header(path)}
 <main id="contenu">
 ${body}
 </main>
@@ -378,27 +470,29 @@ ${footer(path)}
 }
 
 /* =========================================================
-   BLOCS RÉUTILISABLES
+   BLOCS RÉUTILISABLES (tous acceptent lang: "fr" | "en")
    ========================================================= */
-export function pageHero({ eyebrow, title, lead, image, imageAlt, crumbs, ctas = true, secondary = true }) {
+export function pageHero({ eyebrow, title, lead, image, imageAlt, crumbs, ctas = true, secondary = true, lang = "fr" }) {
+  const L = t(lang);
   return `<section class="page-hero">
   <div class="hero-media" data-parallax="0.15">${img(image, imageAlt, { eager: true, sizes: "100vw" })}</div>
   <div class="container hero-anim">
-    <nav aria-label="Fil d’Ariane"><ol class="breadcrumb">${crumbs.map((c, i) => (i < crumbs.length - 1 ? `<li><a href="${c.href}">${c.name}</a></li>` : `<li aria-current="page">${c.name}</li>`)).join("")}</ol></nav>
+    <nav aria-label="${L.breadcrumb}"><ol class="breadcrumb">${crumbs.map((c, i) => (i < crumbs.length - 1 ? `<li><a href="${c.href}">${c.name}</a></li>` : `<li aria-current="page">${c.name}</li>`)).join("")}</ol></nav>
     <div>${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}<h1>${title}</h1></div>
     ${lead ? `<p class="lead">${lead}</p>` : "<span></span>"}
-    ${ctas ? `<div class="btn-row"><a class="btn" href="/soumission/${typeof ctas === "string" ? "?secteur=" + ctas : ""}">Demander une soumission ${icon("arrow")}</a>${secondary ? `<a class="btn btn--ghost" href="/projets-realises/">Voir nos réalisations</a>` : ""}</div>` : ""}
+    ${ctas ? `<div class="btn-row"><a class="btn" href="${u("/soumission/", lang)}${typeof ctas === "string" ? "?secteur=" + ctas : ""}">${L.quote} ${icon("arrow")}</a>${secondary ? `<a class="btn btn--ghost" href="${u("/projets-realises/", lang)}">${L.seeWork}</a>` : ""}</div>` : ""}
   </div>
 </section>`;
 }
 
-export function featureList(items, { dark = false } = {}) {
+export function featureList(items) {
   return `<ul class="feature-grid" data-stagger="0.06">${items
     .map(([ic, text]) => `<li class="feature" data-reveal="up"><span class="feature-icon">${icon(ic)}</span><span>${text}</span></li>`)
     .join("")}</ul>`;
 }
 
-export function ctaBand({ title, lead, image = "ligne-production-industrielle-convoyeur", button = "Demander une soumission", href = "/soumission/" }) {
+export function ctaBand({ title, lead, image = "ligne-production-industrielle-convoyeur", button, href, lang = "fr" }) {
+  const L = t(lang);
   return `<section class="cta-band">
   <div class="hero-media" data-parallax="0.12">${img(image, "", { sizes: "100vw" })}</div>
   <div class="container cta-inner">
@@ -407,8 +501,8 @@ export function ctaBand({ title, lead, image = "ligne-production-industrielle-co
       ${lead ? `<p class="lead">${lead}</p>` : ""}
     </div>
     <div class="btn-row" data-reveal="up" style="--d:.15s">
-      <a class="btn" href="${href}">${button} ${icon("arrow")}</a>
-      <a class="btn btn--ghost" href="${SITE.phone ? telHref() : "mailto:" + SITE.email}">${SITE.phone ? SITE.phone : "Nous écrire"}</a>
+      <a class="btn" href="${href || u("/soumission/", lang)}">${button || L.quote} ${icon("arrow")}</a>
+      <a class="btn btn--ghost" href="${SITE.phone ? telHref() : "mailto:" + SITE.email}">${SITE.phone ? SITE.phone : L.writeUs}</a>
     </div>
   </div>
 </section>`;
@@ -427,19 +521,20 @@ export const LOGOS = [
 ];
 
 /* Bande défilante des logos clients et partenaires */
-export function logoBand({ title = "Clients et partenaires", soft = false } = {}) {
+export function logoBand({ title, soft = false, lang = "fr" } = {}) {
+  const heading = title || t(lang).partners;
   // 4 copies identiques : l'animation recule d'exactement une copie (-25 %), sans saut ni trou,
   // même sur les écrans très larges. Images chargées tout de suite (petites) pour éviter les vides.
   const item = ([f, name, w], hidden) =>
     `<li${hidden ? ' aria-hidden="true"' : ""}><img src="/assets/img/logos/${f}.png" width="${w}" height="96" alt="${hidden ? "" : esc(name)}"${w / 96 < 1.6 ? ' class="is-square"' : ""} decoding="async"></li>`;
-  return `<section class="logo-band${soft ? " logo-band--soft" : ""}" aria-label="${esc(title)}">
-  <p class="logo-band-title">${title}</p>
+  return `<section class="logo-band${soft ? " logo-band--soft" : ""}" aria-label="${esc(heading)}">
+  <p class="logo-band-title">${heading}</p>
   <div class="logo-band-viewport">
     <ul class="logo-track">${LOGOS.map((l) => item(l, false)).join("")}${[1, 2, 3].map(() => LOGOS.map((l) => item(l, true)).join("")).join("")}</ul>
   </div>
 </section>`;
 }
 
-export function trustSection() {
-  return logoBand({ title: "Nos clients et partenaires" });
+export function trustSection(lang = "fr") {
+  return logoBand({ title: t(lang).ourPartners, lang });
 }

@@ -2,7 +2,7 @@
 // Utilisation : node build/build.mjs   (aucune dépendance requise)
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { ROOT, SITE, layout, icon, img } from "./lib.mjs";
+import { ROOT, SITE, ROUTES, layout, icon, img } from "./lib.mjs";
 
 import accueil from "./pages/accueil.mjs";
 import ccm from "./pages/ccm.mjs";
@@ -15,7 +15,42 @@ import soumission from "./pages/soumission.mjs";
 import contact from "./pages/contact.mjs";
 import confidentialite from "./pages/confidentialite.mjs";
 
-const pages = [accueil, ccm, industriel, alimentaire, agricole, residentiel, projets, soumission, contact, confidentialite];
+import enAccueil from "./pages/en/accueil.mjs";
+import enCcm from "./pages/en/ccm.mjs";
+import enIndustriel from "./pages/en/industriel.mjs";
+import enAlimentaire from "./pages/en/alimentaire.mjs";
+import enAgricole from "./pages/en/agricole.mjs";
+import enResidentiel from "./pages/en/residentiel.mjs";
+import enProjets from "./pages/en/projets.mjs";
+import enSoumission from "./pages/en/soumission.mjs";
+import enContact from "./pages/en/contact.mjs";
+import enConfidentialite from "./pages/en/confidentialite.mjs";
+
+const pagesFr = [accueil, ccm, industriel, alimentaire, agricole, residentiel, projets, soumission, contact, confidentialite];
+const pagesEn = [enAccueil, enCcm, enIndustriel, enAlimentaire, enAgricole, enResidentiel, enProjets, enSoumission, enContact, enConfidentialite];
+const pages = [...pagesFr, ...pagesEn];
+
+/* =========================================================
+   Charte de la langue française (art. 52) : contrôle de parité
+   Chaque page anglaise doit avoir son équivalent français, et inversement.
+   La construction échoue sinon : impossible de publier une page anglaise seule.
+   ========================================================= */
+{
+  const frPaths = new Set(pagesFr.map((p) => p.path));
+  const enPaths = new Set(pagesEn.map((p) => p.path));
+  const errors = [];
+  for (const [fr, en] of Object.entries(ROUTES)) {
+    if (!frPaths.has(fr)) errors.push(`page française manquante : ${fr}`);
+    if (!enPaths.has(en)) errors.push(`page anglaise manquante : ${en} (équivalent de ${fr})`);
+  }
+  for (const en of enPaths) if (!Object.values(ROUTES).includes(en)) errors.push(`page anglaise sans équivalent français déclaré : ${en}`);
+  for (const p of pagesEn) if (!p.path.startsWith("/en/")) errors.push(`page anglaise hors de /en/ : ${p.path}`);
+  if (errors.length) {
+    console.error("✗ Parité français/anglais non respectée :\n  - " + errors.join("\n  - "));
+    process.exit(1);
+  }
+  console.log(`✓ Parité FR/EN : ${frPaths.size} pages françaises, ${enPaths.size} équivalents anglais.`);
+}
 
 const write = (rel, content) => {
   const file = join(ROOT, rel);
@@ -32,8 +67,8 @@ write(
   "404.html",
   layout({
     path: "/404.html",
-    title: "Page introuvable | Fidel Domotique",
-    description: "La page demandée est introuvable.",
+    title: "Page introuvable — Page not found | Fidel Domotique",
+    description: "La page demandée est introuvable. The requested page could not be found.",
     noindex: true,
     body: `<section class="page-hero" style="min-height:80vh;display:flex;align-items:center">
   <div class="hero-media">${img("panneau-controle-automate-programmable", "", { sizes: "100vw" })}</div>
@@ -42,6 +77,7 @@ write(
     <h1>Cette page est introuvable</h1>
     <p class="lead">La page que vous cherchez a peut-être été déplacée. Voici quelques liens utiles :</p>
     <div class="btn-row"><a class="btn" href="/">Retour à l’accueil ${icon("arrow")}</a><a class="btn btn--ghost" href="/soumission/">Demander une soumission</a></div>
+    <p class="lead" lang="en-CA" style="margin-top:36px">Page not found. <a href="/en/" style="color:#fff;text-decoration:underline">English home page</a> · <a href="/en/quote/" style="color:#fff;text-decoration:underline">Request a quote</a></p>
   </div>
 </section>`,
   })
@@ -49,12 +85,28 @@ write(
 
 /* Plan du site */
 const today = new Date().toISOString().slice(0, 10);
-const prio = { "/": "1.0", "/soumission/": "0.9", "/politique-de-confidentialite/": "0.2" };
+const prio = { "/": "1.0", "/soumission/": "0.9", "/politique-de-confidentialite/": "0.2", "/en/": "0.9", "/en/quote/": "0.8", "/en/privacy-policy/": "0.2" };
+const pairOf = (path) => {
+  const fr = Object.keys(ROUTES).find((k) => k === path || ROUTES[k] === path);
+  return { fr, en: ROUTES[fr] };
+};
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${SITE.url}${p.path}</loc><lastmod>${today}</lastmod><priority>${prio[p.path] || "0.8"}</priority></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages
+  .map((p) => {
+    const { fr, en } = pairOf(p.path);
+    return `  <url>
+    <loc>${SITE.url}${p.path}</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="${SITE.url}${fr}"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="${SITE.url}${en}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}${fr}"/>
+    <lastmod>${today}</lastmod>
+    <priority>${prio[p.path] || (p.path.startsWith("/en/") ? "0.7" : "0.8")}</priority>
+  </url>`;
+  })
+  .join("\n")}
 </urlset>
 `
 );

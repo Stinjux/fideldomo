@@ -22,12 +22,29 @@ Inclus : `sitemap.xml`, `robots.txt`, données structurées Schema.org (LocalBus
 BreadcrumbList), balises Open Graph, image de partage, favicon, page 404, redirections 301 des
 anciennes adresses WordPress (`_redirects` pour Netlify, `.htaccess` pour Apache).
 
+## Bilinguisme et Charte de la langue française
+
+Le site est bilingue, dans le respect de l'article 52 de la Charte de la langue française
+(une version anglaise est permise si la version française est accessible dans des conditions
+au moins équivalentes) :
+
+- **Le français est la version par défaut**, à la racine (`/`). L'anglais est sous `/en/`.
+- **Aucune redirection automatique** selon la langue du navigateur : tout le monde arrive en français.
+- **Chaque page anglaise a son équivalent français** au contenu équivalent (`ROUTES` dans `build/lib.mjs`).
+  La génération **échoue** si une page anglaise n'a pas d'équivalent français déclaré.
+- Lien de changement de langue sur chaque page (barre du haut, menu mobile, pied de page).
+- Les formulaires anglais envoient les mêmes champs que les formulaires français, avec « Langue : Anglais ».
+- En cas de divergence, la politique de confidentialité française prévaut (mentionné dans la version anglaise).
+
+Pour ajouter une page : créer la page française dans `build/pages/`, son équivalent anglais dans
+`build/pages/en/`, et déclarer la paire dans `ROUTES`.
+
 ## Modifier le site
 
 Les pages HTML sont **générées**. Ne pas modifier les fichiers `.html` directement :
 
 1. Coordonnées, téléphone, licence RBQ, NEQ, courriel du formulaire : `build/lib.mjs` (objet `SITE`).
-2. Textes de chaque page : `build/pages/*.mjs`.
+2. Textes de chaque page : `build/pages/*.mjs` (français) et `build/pages/en/*.mjs` (anglais).
 3. Styles : `assets/css/style.css` — Animations et formulaires : `assets/js/main.js`.
 4. Régénérer :
 

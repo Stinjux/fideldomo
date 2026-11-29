@@ -63,6 +63,7 @@ ${pageHero({
         <input type="hidden" name="_subject" value="Nouvelle demande de soumission — site Web">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Langue" value="Français">
         <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
         <fieldset class="step is-current">

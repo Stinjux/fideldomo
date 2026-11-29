@@ -1,13 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fideldomotique.com/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://fideldomotique.com/services-ccm/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/industriel/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/industries-alimentaires/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/agricole/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/residentiel/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/projets-realises/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/soumission/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://fideldomotique.com/contact/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://fideldomotique.com/politique-de-confidentialite/</loc><lastmod>2026-11-29</lastmod><priority>0.2</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fideldomotique.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/services-ccm/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/services-ccm/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/ccm-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/services-ccm/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/industriel/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/industriel/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/industriel/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/industries-alimentaires/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/industries-alimentaires/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/food-industry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/industries-alimentaires/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/agricole/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/agricole/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/agricultural/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/agricole/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/residentiel/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/residentiel/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/residential/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/residentiel/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/projets-realises/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/projets-realises/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/projets-realises/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/soumission/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/soumission/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/soumission/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/contact/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/politique-de-confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/politique-de-confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/politique-de-confidentialite/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/ccm-services/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/services-ccm/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/ccm-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/services-ccm/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/industrial/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/industriel/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/industrial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/industriel/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/food-industry/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/industries-alimentaires/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/food-industry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/industries-alimentaires/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/agricultural/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/agricole/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/agricultural/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/agricole/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/residential/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/residentiel/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/residential/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/residentiel/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/projets-realises/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/projets-realises/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/quote/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/soumission/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/quote/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/soumission/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/contact/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fideldomotique.com/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fideldomotique.com/politique-de-confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fideldomotique.com/en/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fideldomotique.com/politique-de-confidentialite/"/>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.2</priority>
+  </url>
 </urlset>

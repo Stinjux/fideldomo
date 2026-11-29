@@ -2,7 +2,7 @@ import { pageHero, breadcrumbLd, SITE, fullAddress } from "../lib.mjs";
 
 const path = "/politique-de-confidentialite/";
 const crumbs = [{ name: "Accueil", href: "/" }, { name: "Politique de confidentialité", href: path }];
-const updated = "27 novembre 2026";
+const updated = "29 novembre 2026";
 
 const body = `
 ${pageHero({

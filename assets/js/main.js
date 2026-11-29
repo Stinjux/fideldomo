@@ -2,6 +2,10 @@
 (function () {
   "use strict";
   var doc = document.documentElement;
+  var EN = (doc.lang || "").toLowerCase().indexOf("en") === 0;
+  var MSG = EN
+    ? { sending: "Sending…", fail: "Sending failed. You can email us directly at ", prefill: " — your request will be pre-filled.", subject: "Request" }
+    : { sending: "Envoi en cours…", fail: "L’envoi n’a pas fonctionné. Vous pouvez nous écrire directement à ", prefill: " — votre demande sera préremplie.", subject: "Demande" };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -233,7 +237,7 @@
     var data = serialize(form);
     if (data._honey) return; // robot
     var label = btn.innerHTML;
-    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Envoi en cours…';
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + MSG.sending;
     alertBox && alertBox.classList.remove("is-visible");
 
     fetch(endpoint, {
@@ -257,9 +261,8 @@
         if (alertBox) {
           var to = form.getAttribute("data-mailto");
           var body = Object.keys(data).filter(function (k) { return k.charAt(0) !== "_"; }).map(function (k) { return k + " : " + data[k]; }).join("\n");
-          var href = "mailto:" + to + "?subject=" + encodeURIComponent(data._subject || "Demande") + "&body=" + encodeURIComponent(body);
-          alertBox.innerHTML = "L’envoi n’a pas fonctionné. Vous pouvez nous écrire directement à " +
-            '<a href="' + href + '">' + to + "</a> — votre demande sera préremplie.";
+          var href = "mailto:" + to + "?subject=" + encodeURIComponent(data._subject || MSG.subject) + "&body=" + encodeURIComponent(body);
+          alertBox.innerHTML = MSG.fail + '<a href="' + href + '">' + to + "</a>" + MSG.prefill;
           alertBox.classList.add("is-visible");
         }
       });
