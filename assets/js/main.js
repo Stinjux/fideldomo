@@ -85,19 +85,27 @@
     if (progress) progress.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
     if (mobileCta) mobileCta.classList.toggle("is-visible", y > 500 && (h - y) > 260);
 
+    /* Toutes les lectures d'abord (évite les recalculs de mise en page forcés)… */
+    var vh = window.innerHeight;
+    var moves = [];
     if (!reduceMotion) {
       parallaxEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
         var speed = parseFloat(el.getAttribute("data-parallax")) || 0.2;
-        var offset = (r.top + r.height / 2 - window.innerHeight / 2) * -speed;
-        el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+        var max = r.height * 0.12; // le média déborde de 15 % : jamais de bande vide
+        var offset = Math.max(-max, Math.min(max, (r.top + r.height / 2 - vh / 2) * -speed));
+        moves.push([el, offset]);
       });
     }
-
+    var p = null;
     if (processList) {
       var pr = processList.getBoundingClientRect();
-      var p = Math.min(Math.max((window.innerHeight * 0.75 - pr.top) / (pr.height + window.innerHeight * 0.25), 0), 1);
+      p = Math.min(Math.max((vh * 0.75 - pr.top) / (pr.height + vh * 0.25), 0), 1);
+    }
+    /* …puis toutes les écritures */
+    moves.forEach(function (m) { m[0].style.transform = "translate3d(0," + m[1].toFixed(1) + "px,0)"; });
+    if (p !== null) {
       processList.style.setProperty("--p", p.toFixed(3));
       processItems.forEach(function (li, idx) { li.classList.toggle("is-active", p >= (idx + 0.3) / processItems.length); });
     }
@@ -125,6 +133,11 @@
     btn.addEventListener("click", function () {
       var li = btn.parentNode; var open = li.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", open);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    $$(".has-dropdown.is-open").forEach(function (li) {
+      if (!li.contains(e.target)) { li.classList.toggle("is-open", false); $(".nav-drop", li).setAttribute("aria-expanded", "false"); }
     });
   });
   document.addEventListener("keydown", function (e) {
@@ -312,7 +325,7 @@
     /* Présélection via ?secteur=industriel */
     var params = new URLSearchParams(window.location.search);
     var pre = params.get("secteur");
-    if (pre) { var pr = $('input[name="Secteur"][data-key="' + pre + '"]', form); if (pr) pr.checked = true; }
+    if (pre) { sectorInputs.forEach(function (r) { if (r.getAttribute("data-key") === pre) r.checked = true; }); }
     if (sectorInputs.length) updateServices();
 
     form.addEventListener("submit", function (e) {

@@ -1,0 +1,79 @@
+# Configuration du serveur pour Railway (Railpack sert les sites statiques avec Caddy).
+# Basée sur le gabarit officiel de Railpack, avec en plus :
+#   - redirections 301 des anciennes adresses WordPress (conserve le référencement)
+#   - www.fideldomotique.com -> fideldomotique.com
+#   - cache longue durée des images et polices
+#   - fichiers internes (générateur, documentation) non servis
+# {{.StaticFileRoot}} est remplacé automatiquement par Railpack au déploiement.
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:8080} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	# Domaine principal sans www
+	@www host www.fideldomotique.com
+	redir @www https://fideldomotique.com{uri} permanent
+
+	# Anciennes adresses du site WordPress
+	redir /services-c-c-m /services-ccm/ permanent
+	redir /services-c-c-m/ /services-ccm/ permanent
+	redir /blog /residentiel/ permanent
+	redir /blog/ /residentiel/ permanent
+	redir /about /agricole/ permanent
+	redir /about/ /agricole/ permanent
+	redir /contact-2 /contact/ permanent
+	redir /contact-2/ /contact/ permanent
+
+	# Fichiers internes : jamais servis
+	@internal path /build/* /README.md /Caddyfile /_redirects /.htaccess
+	respond @internal 404
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'"
+		-Server
+	}
+
+	# Cache : images et polices 30 jours, CSS/JS 1 jour, HTML toujours revalidé
+	@static path /assets/img/* /assets/fonts/* /favicon.ico /assets/*.png /assets/*.jpg
+	header @static Cache-Control "public, max-age=2592000"
+	@code path /assets/css/* /assets/js/*
+	header @code Cache-Control "public, max-age=86400"
+
+	root * {{.StaticFileRoot}}
+
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	encode {
+		gzip
+		zstd
+	}
+
+	try_files {path} {path}.html {path}/index.html
+
+	handle_errors {
+		rewrite * /{err.status_code}.html
+		file_server
+	}
+}

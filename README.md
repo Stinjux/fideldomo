@@ -45,7 +45,19 @@ Les formulaires sont envoyés par [FormSubmit](https://formsubmit.co) vers l’a
 à cette adresse : il faut cliquer sur le lien pour activer la réception.** En cas d’échec d’envoi,
 le visiteur se voit proposer un lien courriel prérempli.
 
-## Mise en ligne
+## Mise en ligne sur Railway (recommandé)
+
+Railway détecte automatiquement un site statique (`index.html` à la racine) et le sert avec Caddy,
+en utilisant le fichier `Caddyfile` de ce dépôt : redirections 301 des anciennes adresses WordPress,
+`www` → domaine principal, cache des images, fichiers internes (`build/`, README) non servis.
+
+1. Railway → *New Project → Deploy from GitHub repo* → `fideldomo`.
+2. *Variables* : `PORT` = `8080`.
+3. *Settings → Networking* : *Generate Domain* (port **8080**), puis *Custom Domain* :
+   `fideldomotique.com` et `www.fideldomotique.com`. Créer chez WordPress.com les
+   enregistrements DNS indiqués par Railway (ne pas toucher aux MX/TXT du courriel).
+
+## Autres hébergeurs
 
 N’importe quel hébergement statique convient (Netlify, Cloudflare Pages, GitHub Pages, hébergeur
 Apache). Publier le contenu de ce dossier à la racine du domaine `fideldomotique.com`, sans le

@@ -177,7 +177,7 @@ function header(path) {
 </header>`;
 }
 
-function footer() {
+function footer(path = "/") {
   const legal = [SITE.rbq && `Licence RBQ : ${SITE.rbq}`, SITE.neq && `NEQ : ${SITE.neq}`].filter(Boolean).join(" · ");
   return `<footer class="site-footer">
   <div class="container">
@@ -222,10 +222,10 @@ function footer() {
     </div>
   </div>
 </footer>
-<div class="mobile-cta">
+${["/soumission/", "/contact/"].includes(path) ? "" : `<div class="mobile-cta">
   <a class="btn" href="/soumission/">Soumission gratuite</a>
   <a class="btn btn--blue" href="${SITE.phone ? telHref() : "mailto:" + SITE.email}" aria-label="${SITE.phone ? "Appeler" : "Écrire un courriel"}">${icon(SITE.phone ? "phone" : "mail")}</a>
-</div>
+</div>`}
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d’images">
   <button class="lb-btn lb-close" type="button" aria-label="Fermer">${icon("close")}</button>
   <button class="lb-btn lb-prev" type="button" aria-label="Image précédente">${icon("arrowLeft")}</button>
@@ -307,6 +307,13 @@ export function serviceLd(name, description, path) {
 /* =========================================================
    GABARIT DE PAGE
    ========================================================= */
+/* Précharge l'image principale (LCP) annoncée par fetchpriority="high" */
+function lcpPreload(body) {
+  const m = body.match(/<img src="([^"]+)"(?: srcset="([^"]+)" sizes="([^"]+)")?[^>]*fetchpriority="high"/);
+  if (!m) return "";
+  return `<link rel="preload" as="image" href="${m[1]}"${m[2] ? ` imagesrcset="${m[2]}" imagesizes="${m[3]}"` : ""} fetchpriority="high">`;
+}
+
 export function layout({ path, title, description, body, ld = [], ogImage = "/assets/og-image.jpg", noindex = false, solidHeader = false }) {
   const canonical = SITE.url + path;
   const lds = [businessLd(), ...ld].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
@@ -320,8 +327,10 @@ export function layout({ path, title, description, body, ld = [], ogImage = "/as
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<link rel="canonical" href="${canonical}">
+${noindex ? "" : `<link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="fr-CA" href="${canonical}">
+<link rel="alternate" hreflang="x-default" href="${canonical}">`}
+${lcpPreload(body)}
 <meta name="theme-color" content="#0a1828">
 <meta name="geo.region" content="CA-QC">
 <meta name="geo.placename" content="${SITE.address.city}">
@@ -334,6 +343,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <meta property="og:image" content="${SITE.url}${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(SITE.name)} — automatisation et domotique sur mesure">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
@@ -352,7 +362,7 @@ ${h}
 <main id="contenu">
 ${body}
 </main>
-${footer()}
+${footer(path)}
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
